@@ -8,10 +8,10 @@ module.exports = {
         env: { },
         path: "app",
         message: [
-          "python app.py",
+          "python app_sdxl_switch2.py",
         ],
         on: [{
-          "event": "/http:\/\/\\S+/",
+          "event": "/(http:\\/\\/\\S+)/",
           "done": true
         }]
       }
@@ -19,7 +19,7 @@ module.exports = {
     {
       method: "local.set",
       params: {
-        url: "{{input.event[0]}}"
+        url: "{{input.event[1]}}"
       }
     }
   ]

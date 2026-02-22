@@ -4,11 +4,30 @@ module.exports = {
   },
   run: [
     {
+      when: "{{!exists('app')}}",
       method: "shell.run",
       params: {
         message: [
           "git clone https://huggingface.co/spaces/cocktailpeanut/PhotoMaker-V2 app",
         ]
+      }
+    },
+    // Fix unicode character in pipeline that crashes on Windows
+    {
+      method: "shell.run",
+      params: {
+        path: "app",
+        message: [
+          "{{platform === 'win32' ? 'powershell -Command \"(Get-Content pipeline_t2i_adapter.py) -replace [char]0xFF5C, [char]0x007C | Set-Content pipeline_t2i_adapter.py\"' : 'sed -i \"s/\\xef\\xbc\\x9c/|/g\" pipeline_t2i_adapter.py'}}"
+        ]
+      }
+    },
+    // Copy the SDXL model switcher script into the app folder
+    {
+      method: "fs.copy",
+      params: {
+        src: "app_sdxl_switch2.py",
+        dest: "app/app_sdxl_switch2.py"
       }
     },
     {

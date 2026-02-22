@@ -1,0 +1,8 @@
+{
+  "title": "PhotoMaker2 SDXL Switcher",
+  "description": "Customizing Realistic Human Photos via Stacked ID Embedding with SDXL model switching support. Load any local SDXL .safetensors checkpoint directly from the UI.",
+  "icon": "icon.png",
+  "plugin": {
+    "menu": []
+  }
+}
